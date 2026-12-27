@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%231F2430%22/%3E%3Cg fill=%22%23F4EFE4%22 transform=%22translate%2832 32%29 scale%280.0687%29 translate%28-512 -517.5%29%22%3E%3Ccircle cx=%22252%22 cy=%22255%22 r=%2266%22/%3E%3Ccircle cx=%22772%22 cy=%22255%22 r=%2266%22/%3E%3Ccircle cx=%22338.7%22 cy=%22430%22 r=%2266%22/%3E%3Ccircle cx=%22685.3%22 cy=%22430%22 r=%2266%22/%3E%3Ccircle cx=%22425.3%22 cy=%22605%22 r=%2266%22/%3E%3Ccircle cx=%22598.7%22 cy=%22605%22 r=%2266%22/%3E%3C/g%3E%3Ccircle cx=%22512%22 cy=%22780%22 r=%2266%22 fill=%22%23E08A4A%22 transform=%22translate%2832 32%29 scale%280.0687%29 translate%28-512 -517.5%29%22/%3E%3C/svg%3E">
+<meta name="theme-color" content="#101014">
+<meta name="author" content="Vizconti">
+<meta property="og:site_name" content="Vizconti">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Who do we name asteroids after?">
+<meta property="og:description" content="26,690 asteroids have a name. Who got one, and who is missing?">
+<meta property="og:url" content="https://vizconti.github.io/asteroid-names/">
+<meta property="og:image" content="https://vizconti.github.io/asteroid-names/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<title>Who do we name asteroids after?</title>
+<style>
+:root{--bg:#101014;--ink:#ecebe6;--ink2:#a5a5b0;--line:#2c2c35;--panel:#1a1a21}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{display:flex;flex-direction:column;height:100dvh;overflow:hidden}
+button,input,select{font:inherit;color:inherit}
+body.story .ex,body.explore .st{display:none!important}
+body.dia #leg{display:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="story">
+
+<style>
+header{padding:10px 14px 0;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+header .by{background:none;border:0;padding:0;color:var(--ink2);font-size:12px;cursor:pointer}
+header .by:hover{text-decoration:underline}
+@font-face{font-family:Fraunces;font-weight:600;font-display:swap;src:url(fonts/fraunces-latin-600-normal.woff2) format("woff2")}
+h1{font:600 12px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);margin:0}
+body.s0 h1{font:600 30px/1.1 Fraunces,Georgia,serif;text-transform:none;letter-spacing:-.01em;color:var(--ink);flex:0 0 100%}
+@media (min-width:700px){body.s0 h1{font-size:40px}}
+body.s0 #leg{visibility:hidden}
+body.s0 #b3d{display:none!important}
+#story{padding:8px 14px 2px;min-height:150px;font-size:14px;line-height:1.45;color:var(--ink2);max-width:60em;margin:0}
+#story b{color:var(--ink);font-weight:600}
+#story .k{display:block;color:var(--ink);font:600 23px/1.15 Fraunces,Georgia,serif;letter-spacing:-.005em;margin-bottom:6px}
+@media (min-width:700px){#story{min-height:96px}}
+</style>
+<header><h1>Who do we name asteroids after?</h1><button class="by" data-about>by Vizconti</button></header>
+<p id="story" class="st" aria-live="polite">Loading 26,690 asteroids…</p>
+
+<style>
+#tools{padding:8px 14px 0;display:flex;flex-direction:column;gap:7px}
+#tabs{display:flex;gap:4px;align-items:center}
+#tabs button{white-space:nowrap;background:none;border:1px solid var(--line);border-radius:8px;padding:5px 9px;font-size:13px;cursor:pointer}
+#tabs button[aria-pressed=true]{background:var(--ink);color:#101014;border-color:var(--ink);font-weight:600}
+#tabs .again{margin-left:auto;border:0;color:var(--ink2);text-decoration:underline;padding:5px 0}
+#find{display:flex;gap:6px;position:relative}
+#q{flex:1;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:7px 10px;font-size:14px}
+#q::placeholder{color:#7d7d88}
+#odd{border:1px solid #f4d58a;color:#f4d58a;background:none;border-radius:8px;padding:7px 10px;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap}
+#odd[aria-pressed=true]{background:#f4d58a;color:#101014}
+#rnd{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:7px 10px;font-size:13px;cursor:pointer;white-space:nowrap}
+#sug .none{padding:9px 10px;font-size:13px;color:var(--ink2)}
+#sug .none b{color:var(--ink);font-weight:600}
+#sug{position:absolute;left:0;top:100%;margin-top:4px;z-index:5;width:min(340px,100%);background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:0 6px 20px #000c}
+#sug button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:8px 10px;font-size:13px;cursor:pointer}
+#sug button:last-child{border-bottom:0}
+#sug small{color:var(--ink2);margin-left:6px}
+#sug:empty{display:none}
+</style>
+<div id="tools" class="ex">
+<div id="tabs" role="group" aria-label="Choose a view">
+<button data-v="G">By number</button><button data-v="M">Countries</button><button data-v="U">The 3%</button><button data-v="O">Orbits</button><button id="mtab" aria-pressed="false">Missing?</button>
+<button class="again" id="again">Story</button>
+</div>
+<div id="find">
+<input id="q" type="search" placeholder="Search for a name" aria-label="Search for an asteroid by name" autocomplete="off">
+<button id="rnd" aria-label="Show a random asteroid">Random</button>
+<button id="odd" aria-pressed="false">Odd ones</button>
+<div id="sug"></div>
+</div>
+</div>
+
+<style>
+#leg{display:flex;gap:6px;padding:8px 14px 6px;overflow-x:auto;scrollbar-width:none}
+#leg::-webkit-scrollbar{display:none}
+#leg button{display:flex;align-items:center;gap:6px;background:none;border:1px solid var(--line);border-radius:99px;padding:3px 10px 3px 8px;font-size:12px;cursor:pointer;white-space:nowrap;flex:none}
+#leg button i{width:9px;height:9px;border-radius:2px;flex:none}
+#leg button span{color:var(--ink2);font-variant-numeric:tabular-nums}
+#leg button[aria-pressed=true]{border-color:var(--ink);background:var(--panel)}
+#leg.only button[aria-pressed=false]{opacity:.45}
+#leg,#drw{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
+@media (max-width:699px){body.story #leg{flex-wrap:wrap;gap:4px 14px;overflow:visible;-webkit-mask-image:none;mask-image:none}body.story #leg button{border:0;padding:0;background:none}body.story #leg button span{display:none}}
+</style>
+<nav id="leg" aria-label="Filter by category"></nav>
+<style>
+#sub{display:none;gap:6px;padding:0 14px 6px;overflow-x:auto;scrollbar-width:none}
+#sub::-webkit-scrollbar{display:none}
+body.explore:not(.odd) #sub.on{display:flex}
+#sub button{background:none;border:1px solid var(--line);border-radius:99px;padding:3px 11px;font-size:12px;cursor:pointer;white-space:nowrap;flex:none}
+#sub button span{color:var(--ink2);margin-left:4px}
+#sub button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#101014}
+#sub button[aria-pressed=true] span{color:#44444c}
+@media (min-width:900px) and (orientation:landscape){#sub{grid-area:5/1;flex-wrap:wrap;align-content:flex-start;padding:8px 22px;max-height:44dvh;overflow:hidden auto}#sub button{font-size:11px;padding:2px 9px}}
+</style>
+<nav id="grp" aria-label="Who is honored"></nav>
+<nav id="sub" aria-label="Kinds"></nav>
+<style>
+#drw{display:none;gap:6px;padding:8px 14px 6px;overflow-x:auto;scrollbar-width:none}
+#drw::-webkit-scrollbar{display:none}
+body.odd.explore #drw{display:flex}
+body.odd.explore #leg{display:none}
+#drw button{background:none;border:1px solid var(--line);border-radius:99px;padding:3px 11px;font-size:12px;cursor:pointer;white-space:nowrap;flex:none}
+#drw button span{color:var(--ink2);margin-left:4px}
+#drw button.f{color:var(--ink2)}
+#drw button[aria-pressed=true]{border-color:#f4d58a;background:var(--panel);color:var(--ink)}
+#drw i{flex:none;width:1px;background:var(--line);margin:2px 4px}
+</style>
+<nav id="drw" aria-label="Collections"></nav>
+
+<style>
+#wrap{position:relative;flex:1;min-height:0}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#ov{touch-action:none;cursor:crosshair}
+#b3d{position:absolute;right:12px;top:8px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:5px 10px;font-size:12px;cursor:pointer;display:none}
+#b3d.on{display:block}
+#card{position:absolute;left:12px;bottom:10px;width:min(350px,calc(100% - 24px));background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:13px;display:none;box-shadow:0 4px 18px #000c}
+#card.on{display:block}
+#card h2{margin:0 0 2px;font-size:18px;font-weight:600}
+@media (max-width:699px){#card{width:auto;right:12px}}
+#card.odd{border-top:2px solid #f4d58a}
+#card p.note{font-size:15.5px;line-height:1.4;color:var(--ink)}
+#card .sh{background:none;border:0;padding:0;margin-top:7px;color:var(--ink);font-size:12px;text-decoration:underline;text-underline-offset:.15em;cursor:pointer;display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body.story #card .sh{display:none}
+#card h2 small{font-weight:400;color:var(--ink2);font-size:12px;margin-left:6px;font-variant-numeric:tabular-nums}
+#card .role{display:flex;align-items:center;gap:6px;color:var(--ink2);font-size:12px;margin-bottom:5px}
+#card .role i{width:9px;height:9px;border-radius:2px}
+#card p{margin:0}
+#card .sky{margin-top:6px;color:#8a8a95;font-size:11.5px}
+#card .x{position:absolute;right:4px;top:2px;background:none;border:0;color:var(--ink2);font-size:18px;padding:4px 8px;cursor:pointer}
+
+#card .gn{display:flex;align-items:center;gap:8px;margin-top:8px;padding-top:7px;border-top:1px solid var(--line);font-size:12px;color:var(--ink2)}
+#card .gn button{background:none;border:1px solid var(--line);border-radius:99px;padding:4px 14px;min-height:36px;font-size:14px;cursor:pointer}
+#card .gn span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#dia{position:absolute;inset:0;background:var(--bg);overflow:auto;padding:2px 14px 10px;display:none;z-index:2}
+#dia.on{display:block}
+#dia ol{list-style:none;margin:0;padding:0;max-width:36em}
+#dia li{position:relative;padding:9px 0 10px 36px;border-bottom:1px solid var(--line);font-size:13.5px;color:var(--ink2)}
+#dia li:last-child{border-bottom:0}
+#dia li b{color:var(--ink);font-size:14.5px;font-weight:650}
+#dia li i{position:absolute;left:2px;top:11px;width:20px;height:20px;border-radius:3px;border:2px dotted #676773}
+#dia li.s2 i{border-style:dashed}
+#dia li.s3 i{border-style:solid;border-color:#a5a5b0}
+#dia li.s4 i{border:0;background:#f4d58a}
+#dia li.no i{border:0;background:none}
+#dia li.no i::before{content:"×";position:absolute;inset:0;display:grid;place-items:center;font-style:normal;font-size:20px;color:#f4d58a}
+#dia .tag{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:5px;background:var(--panel);border:1px solid var(--line);font:12px ui-monospace,Menlo,Consolas,monospace;color:var(--ink);white-space:nowrap}
+#dia p{margin:3px 0 0}
+#dia ol#strip{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:none}
+#dia #strip li{padding:10px;border:1px solid var(--line);border-radius:12px;display:flex;flex-direction:column;align-items:flex-start;gap:5px}
+#strip svg{width:100%;height:clamp(44px,11dvh,150px)}
+#dia #strip b{font-size:17px}
+#strip em{font-style:normal;color:#f4d58a;margin-right:6px}
+#dia #strip .tag{margin:0;font-size:11px}
+#dia #strip p{font-size:14px;line-height:1.4;color:var(--ink);margin:0}
+@media (max-width:699px){
+body.s0 h1{font-size:25px}
+#dia ol#strip{grid-template-columns:1fr;gap:6px}
+#dia #strip li{display:grid;grid-template-columns:58px minmax(0,1fr);column-gap:10px;row-gap:1px;padding:7px 10px;align-content:center}
+#strip svg{grid-column:1;grid-row:1/3;height:36px;align-self:center}
+#dia #strip b{grid-column:2;font-size:15px}
+#dia #strip p{grid-column:2;font-size:13px;line-height:1.3}
+#dia #strip .tag{display:none}
+}
+@media (max-width:699px) and (max-height:680px){
+body.s0 h1{font-size:20px}
+#dia ol#strip{gap:4px}
+#dia #strip li{padding:4px 8px}
+#strip svg{height:26px}
+#dia #strip b{font-size:13px}
+#dia #strip p{font-size:12px;line-height:1.22}
+#dia ol:not(#strip) li{padding-top:5px;padding-bottom:5px;font-size:12px}
+}
+#dia .src{margin:8px 0 0;font-size:11px;color:#777782}
+</style>
+<style>
+#miss{width:100%;max-width:900px;justify-self:center;margin:0 auto}
+#miss .dom{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 10px}
+#miss .dom button{background:none;border:1px solid var(--line);border-radius:99px;padding:3px 11px;font-size:12px;cursor:pointer}
+#miss .dom button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#101014;font-weight:600}
+#miss h3{margin:0 0 10px;font:600 17px/1.3 Fraunces,Georgia,serif;color:var(--ink)}
+#miss h3 b{color:#fff;font-size:1.5em}
+#miss .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(102px,1fr));gap:4px}
+#miss .g button{min-height:34px;border-radius:6px;font-size:11.5px;line-height:1.2;padding:3px 5px;border:1px solid var(--line);background:#2b2b33;color:#a9a9b3;cursor:pointer;text-align:center}
+#miss .g button.no{background:none;border:1.5px dashed #e8e8ee;color:#fff;font-weight:600;cursor:default}
+#miss .g button{display:flex;flex-direction:column;justify-content:center;min-height:36px;padding:3px 6px;text-align:left;border:0;background:#d9d6cf;color:#17171c;font-weight:600}
+#miss .g button i{font:400 10px/1.2 ui-monospace,Menlo,Consolas,monospace;color:#55535a;font-style:normal}
+#miss .g button.no{border:1px solid #3a3a45;background:none;color:#a4a4b0;font-weight:500}
+#miss .dom.who button{font-size:11px;padding:2px 10px}
+@media (max-width:699px){#miss .dom{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-top:0}#miss .dom button{flex:none}}
+#miss p{margin:10px 0 0;font-size:11px;line-height:1.4;color:#8a8a95}
+#grp{display:none;gap:6px;padding:8px 14px 2px;overflow-x:auto;scrollbar-width:none}
+#grp::-webkit-scrollbar{display:none}
+body.explore:not(.odd):not(.miss) #grp{display:flex}
+body.explore #leg,body.miss #sub,body.miss #drw{display:none!important}
+#grp button{background:none;border:1px solid var(--line);border-radius:8px;padding:4px 9px;font-size:12px;cursor:pointer;white-space:nowrap;flex:none}
+#grp button span{color:var(--ink2);margin-left:4px}
+#grp button[aria-pressed=true]{border-color:var(--ink);background:var(--panel)}
+#sub button i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px}
+body.explore.miss #sub.on{display:none}
+#tabs{overflow-x:auto;scrollbar-width:none}
+@media (max-width:699px){#tabs button{font-size:12px;padding:5px 7px}}
+@media (min-width:900px) and (orientation:landscape){#grp{grid-area:4/1;flex-wrap:wrap;padding:12px 22px 0}}
+</style>
+<div id="wrap">
+<canvas id="cv"></canvas>
+<canvas id="ov" role="img" aria-label="Named asteroids, colored by what the name honors"></canvas>
+<button id="b3d" aria-pressed="false">Tilt to 3D</button>
+<div id="card" aria-live="polite"></div>
+<div id="dia"></div>
+</div>
+
+<style>
+#nav{display:flex;align-items:center;gap:8px 10px;padding:8px 14px 4px;flex-wrap:wrap}
+#nav button{border-radius:99px;padding:9px 16px;font-size:14px;cursor:pointer}
+#prev{background:none;border:1px solid var(--line)}
+#prev:disabled{visibility:hidden}
+#next{background:var(--ink);color:#101014;border:0;font-weight:600;margin-left:auto}
+#next:disabled{opacity:.5}
+#cnt{order:-1;flex:0 0 100%;display:flex;gap:3px}
+#cnt i{flex:1;height:2px;border-radius:1px;background:var(--line)}
+#cnt i.on{background:var(--ink)}
+#skip{background:none;border:0!important;color:var(--ink2);text-decoration:underline;padding:9px 0!important;font-size:12px!important}
+footer{--vz-accent:#f4d58a;padding:4px 14px 9px;color:var(--ink2);font-size:12px;display:flex;align-items:center;gap:6px 16px;flex-wrap:wrap}
+footer button{background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:.15em}
+footer a{color:inherit;text-underline-offset:.15em}
+footer .vz{display:inline-flex;align-items:center;gap:.5em;text-decoration:none;margin-right:auto}
+footer .vz svg{width:1.5em;height:1.5em;flex:none}
+footer .vz strong{color:var(--ink);font:600 1.05em Fraunces,Georgia,serif}
+#about{--vz-accent:#f4d58a;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);padding:0;width:min(560px,calc(100% - 24px));max-height:calc(100dvh - 40px)}
+#about::backdrop{background:rgba(8,8,10,.7)}
+#about div{padding:16px 18px 18px;font-size:14px;line-height:1.5;overflow:auto;max-height:calc(100dvh - 42px)}
+#about h2{font:600 19px Fraunces,Georgia,serif;margin:0 0 6px;display:flex;align-items:center;gap:8px}
+#about h2 svg{width:22px;height:22px}
+#about h3{font-size:13px;margin:16px 0 4px;color:var(--ink2);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+#about p{margin:0 0 8px;color:var(--ink2)}
+#about p strong,#about em{color:var(--ink)}
+#about a{color:var(--ink)}
+#about .x{position:sticky;float:right;top:0;background:none;border:0;color:var(--ink2);font-size:20px;cursor:pointer;padding:0 0 6px 10px}
+</style>
+<div id="nav" class="st">
+<button id="prev" disabled>Back</button><span id="cnt" role="img"></span><button id="skip">Skip story</button>
+<button id="next" disabled>Next</button>
+</div>
+<footer><button class="vz" data-about><svg viewBox="166 172 692 692" aria-hidden="true"><g fill="currentColor"><circle cx="252" cy="255" r="66"/><circle cx="772" cy="255" r="66"/><circle cx="338.7" cy="430" r="66"/><circle cx="685.3" cy="430" r="66"/><circle cx="425.3" cy="605" r="66"/><circle cx="598.7" cy="605" r="66"/></g><circle cx="512" cy="780" r="66" fill="var(--vz-accent, currentColor)"/></svg><span>An independent project by <strong>Vizconti</strong></span></button><button data-about>About</button><a href="https://liberapay.com/Vizconti" target="_blank" rel="noopener">Support</a></footer>
+<dialog id="about" aria-labelledby="abt"><div>
+<button class="x" aria-label="Close" data-close>×</button>
+<h2 id="abt"><svg viewBox="166 172 692 692" aria-hidden="true"><g fill="currentColor"><circle cx="252" cy="255" r="66"/><circle cx="772" cy="255" r="66"/><circle cx="338.7" cy="430" r="66"/><circle cx="685.3" cy="430" r="66"/><circle cx="425.3" cy="605" r="66"/><circle cx="598.7" cy="605" r="66"/></g><circle cx="512" cy="780" r="66" fill="var(--vz-accent, currentColor)"/></svg>Who is Vizconti?</h2>
+<p><strong>Vizconti</strong> is a pen name: <em>viz</em> for visualisation, <em>conti</em> as in accounts. An account can be a tally or a story, and here it is both.</p>
+<p>These are independent projects, made in my spare time, with no ads and no institutional funding. The data is public, the sources are cited and the method is explained.</p>
+<p>The code, the statistics and part of the text are produced with the help of AI (Claude, by Anthropic). The editorial choices and the checks are mine, and so are the mistakes.</p>
+<p>Found an error, or have a question? <a href="mailto:vizconti@proton.me">vizconti@proton.me</a>.</p>
+<p>This site counts visits with GoatCounter, without cookies or personal data.</p>
+<p>This site is free. If you would like to help cover hosting and tools, you can <a href="https://liberapay.com/Vizconti" target="_blank" rel="noopener">donate on Liberapay</a>.</p>
+<h3>Sources</h3>
+<p>Names and the reason for each name: Wikipedia, "Meanings of minor-planet names" (CC BY-SA 4.0), which compiles the official citations published by the International Astronomical Union and the Minor Planet Center. Orbits and brightness: JPL Small-Body Database. Count of numbered asteroids: Minor Planet Center, June 2026. Basemap: Natural Earth.</p>
+<h3>Method</h3>
+<p>Each of the 26,690 names was sorted into a category from its citation, first by rules, then by a second reading with an AI model for the ambiguous ones. The sorting is automated and only partly checked by hand: expect some errors.</p>
+<p>Orbits are computed from the published orbital elements, each asteroid on its own ellipse around the Sun. Sizes are estimated from brightness, except for the twelve largest bodies, and can be off by a factor of two.</p>
+<p>The Odd ones were picked by reading the citations. Where a note points out a property of a number that the citation does not mention, it states the arithmetic and nothing more.</p>
+</div></dialog>
+
+<style>
+@media (min-width:900px) and (orientation:landscape){
+body{display:grid;grid-template-columns:clamp(320px,28vw,430px) minmax(0,1fr);grid-template-rows:auto minmax(0,auto) auto auto auto minmax(0,1fr) auto auto}
+header{grid-area:1/1;padding:clamp(8px,2.4dvh,18px) 22px 0}
+#story{grid-area:2/1;padding:clamp(6px,1.8dvh,14px) 22px 4px;font-size:clamp(13px,2.5dvh,16px);line-height:1.45;min-height:0;overflow-y:auto}
+#story .k{font-size:clamp(19px,4.4dvh,28px);margin-bottom:clamp(4px,1.2dvh,10px)}
+#tools{grid-area:3/1;padding:14px 22px 0}
+#tabs{flex-wrap:wrap}
+#find{flex-wrap:wrap}
+#q{flex:1 0 100%}
+#leg{grid-area:4/1;flex-wrap:wrap;align-content:flex-start;padding:clamp(4px,1.6dvh,14px) 22px 4px;overflow:visible;-webkit-mask-image:none;mask-image:none}
+#drw{grid-area:5/1;flex-wrap:wrap;align-content:flex-start;padding:12px 22px 6px;max-height:44dvh;overflow:hidden auto;-webkit-mask-image:none;mask-image:none}
+#drw i{flex:0 0 100%;height:1px;width:auto}
+#nav{grid-area:7/1;padding:8px 22px 4px}
+footer{grid-area:8/1;padding:6px 22px 14px}
+#wrap{grid-column:2;grid-row:1/-1}
+body.s0 h1{font-size:clamp(20px,5dvh,34px)}
+footer{gap:4px 10px;font-size:11px}
+#leg button{font-size:11px;padding:2px 8px 2px 6px}
+#nav button{padding:clamp(5px,1.3dvh,9px) 16px}
+#dia{padding:24px 40px}
+#dia.on{display:grid;align-content:safe center}
+#dia ol#strip{gap:18px;max-width:1000px;width:100%;justify-self:center}
+#dia #strip b{font-size:clamp(17px,3dvh,23px)}
+#dia #strip p{font-size:clamp(13px,2.4dvh,17px)}
+#dia ol:not(#strip){grid-column:1/-1;max-width:none;display:grid;grid-template-columns:1fr 1fr;column-gap:40px}
+#dia ol:not(#strip) li:last-child{border-bottom:1px solid var(--line)}
+#dia .src{grid-column:1/-1}
+}
+</style>
+<script>
+// ---------- Constants ----------
+const COL=['#e76624','#338ced','#16b692','#676773','#2e2e37'];
+const SHORT={'United Kingdom':'UK','United States':'USA'};
+const LAB=['Students & teachers','Astronomers, scientists','Mythology','Others','Unclassified'];
+const ORDER=[4,3,1,2,0], RANK=[0,1,3,2,4];
+const EPOCH=2461200.5, K=0.01720209895, AU_MAX=6.0, SPEED=45, AUKM=149.6;
+const REDUCED=matchMedia('(prefers-reduced-motion:reduce)').matches, DUR=REDUCED?.01:3.2;
+const fr=n=>n.toLocaleString('en-US');
+const km=v=>v>=1000?(v/1000).toFixed(2)+' billion km':fr(Math.round(v))+' million km';
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const clamp=(v,a,b)=>v<a?a:v>b?b:v;
+const $=id=>document.getElementById(id);
+const cv=$('cv'),ctx=cv.getContext('2d'),ov=$('ov'),o=ov.getContext('2d'),wrap=$('wrap'),card=$('card'),leg=$('leg');
+
+// ---------- Data ----------
+let N=0,META,num,nam,nrm,cat,rol,txt,pays,A,EC,MM,M0,BB,PX,PY,PZ,QX,QY,QZ,inFam,HI,hiL,dimL,Hm,rankH,GROUPS=[],gpos=0;
+const drw=$("drw"),NUMK=new Map();let ALLI=-1,tide=1,tourI=0,tourT=0,auto=false,howT0=0,howS=-1;
+function mul(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+const ODDOF=new Map(),NOTE=new Map(),BIG={1:939,4:525,2:511,10:433,134340:2377,136199:2326,136108:1560,136472:1430,225088:1230,50000:1090,90377:1000,90482:910};let Dm;
+let GX,GY,UX,UY,MX,MY,OX,OY,FX,FY,CX,CY,ZX,ZY,cz=8,zBot=0;
+let W=0,H=0,dpr=1,cell=3,cols=1,gridR=0,ticks=[],cu=1,ucols=1,uRect=[0,0,0,0],uTicks=[],dm=2,discs=[],mapP=null,blockY=0,rest=0,sc=1,cx=0,cy=0,far=0;
+let lay='G',prev='G',p=1,sFrom=3,reveal=0,revT=0,revRate=1,only=-1,fam=-1,odirty=false,sub=null,sel=-1,dirty=true,wipe=true;
+let cyT=0,t=Date.now()/864e5+2440587.5,last=0,az=0,th=0,thT=0,drag=false,down=null,step=0,mode='story',I1000=0,I20K=0,I35K=0;
+
+fetch('asteroides.json').then(r=>r.json()).then(init).catch(e=>{console.error(e);$('story').textContent='Data not found.';});
+
+function init(d){
+  META=d[0];N=d.length-1;
+  const F=()=>new Float32Array(N);
+  num=new Int32Array(N);cat=new Uint8Array(N);rol=new Uint8Array(N);pays=new Int16Array(N);inFam=new Uint8Array(N);HI=new Uint8Array(N);
+  nam=new Array(N);nrm=new Array(N);txt=new Array(N);
+  A=F();EC=F();MM=F();M0=F();BB=F();Hm=F();ZX=F();ZY=F();rankH=new Int32Array(N);PX=F();PY=F();PZ=F();QX=F();QY=F();QZ=F();
+  GX=F();GY=F();UX=F();UY=F();MX=F();MY=F();OX=F();OY=F();FX=F();FY=F();CX=F();CY=F();
+  const R=Math.PI/180,count=[0,0,0,0,0];
+  for(let k=0;k<N;k++){
+    const r=d[k+1];num[k]=r[0];NUMK.set(r[0],k);nam[k]=r[1];nrm[k]=norm(r[1]);cat[k]=r[2];rol[k]=r[3];txt[k]=r[10];pays[k]=r[11];Hm[k]=r[12];count[r[2]]++;
+    const a=r[4],e=r[5],i=r[6]*R,om=r[7]*R,w=r[8]*R;
+    A[k]=a;EC[k]=e;MM[k]=K/Math.pow(a,1.5);M0[k]=r[9]*R;BB[k]=a*Math.sqrt(1-e*e);
+    const co=Math.cos(om),so=Math.sin(om),cw=Math.cos(w),sw=Math.sin(w),ci=Math.cos(i),si=Math.sin(i);
+    PX[k]=cw*co-sw*so*ci;PY[k]=cw*so+sw*co*ci;PZ[k]=sw*si;QX[k]=-sw*co-cw*so*ci;QY[k]=-sw*so+cw*co*ci;QZ[k]=cw*si;
+    if(a*(1-e)>AU_MAX)far++;
+  }
+  const first=m=>{let k=0;while(k<N-1&&num[k]<m)k++;return k;};
+  I1000=first(1001);I20K=first(20001);I35K=first(35001);
+  LAB.forEach((l,c)=>{
+    const b=document.createElement('button');b.setAttribute('aria-pressed','false');
+    b.innerHTML='<i style="background:'+COL[c]+'"></i>'+l+' <span>'+fr(count[c])+'</span>';
+    b.onclick=()=>{setFilter(only===c?-1:c,-1);};leg.appendChild(b);
+  });
+  // Two levels: who the person is to us (public, private, not a person), then the kind
+  const nr=new Array(META.roles.length).fill(0),rc=[];for(let k=0;k<N;k++){nr[rol[k]]++;rc[rol[k]]=cat[k];}
+  const GR=[['Public figures',[2,3,8,9,10,12,13,14,16]],['Private people',[0,1,11,15]],['Not a person',[4,5,6,7,18]],['Unsorted',[17,19]]];
+  const press=(box,b)=>{for(const x of box.children)x.setAttribute('aria-pressed',x===b);};
+  const apply=set=>{sub=set;if(sel>=0&&sub&&!sub.has(rol[sel]))pick(-1);rebuild();};
+  const chipG=(box,label,n,color)=>{const b=document.createElement('button');b.setAttribute('aria-pressed','false');if(color){const i=document.createElement('i');i.style.background=color;b.appendChild(i);}b.appendChild(document.createTextNode(label));const c=document.createElement('span');c.textContent=fr(n);b.appendChild(c);box.appendChild(b);return b;};
+  for(const[label,roles]of GR){const b=chipG($('grp'),label,roles.reduce((t,r)=>t+nr[r],0));
+    b.onclick=()=>{const off=b.getAttribute('aria-pressed')==='true';press($('grp'),off?null:b);$('sub').innerHTML='';$('sub').classList.toggle('on',!off);if(off){apply(null);return;}
+      for(const r of roles.filter(r=>nr[r]).sort((x,y)=>nr[y]-nr[x])){const c=chipG($('sub'),META.roles[r],nr[r],COL[rc[r]]);c.onclick=()=>{const u=c.getAttribute('aria-pressed')==='true';press($('sub'),u?null:c);apply(new Set(u?roles:[r]));};}
+      apply(new Set(roles));};}
+  // Diameter: measured for the largest bodies, otherwise from absolute magnitude H with an assumed albedo (0.14 in the main belt, 0.07 for Trojans and Hildas, 0.10 beyond 6 au)
+  Dm=F();for(let k=0;k<N;k++)Dm[k]=BIG[num[k]]||(A[k]>6?4203:A[k]>4.6?5023:3552)*Math.pow(10,-.2*Hm[k]);
+  const ord=Array.from({length:N},(_,k)=>k).sort((a,b)=>Dm[b]-Dm[a]||a-b);ord.forEach((k,j)=>rankH[k]=j);
+  // Groups for the selector: the odd collection first, then the name families
+  for(const g of META.odd){GROUPS.push({n:g.n,ids:g.items.map(x=>x[0]),odd:1});for(const x of g.items){ODDOF.set(x[0],g.n);if(x[1])NOTE.set(x[0],x[1]);}}
+  const nOdd=GROUPS.length,all=[...new Set(GROUPS.flatMap(g=>g.ids))].sort((a,b)=>a-b);
+  ALLI=GROUPS.length;GROUPS.push({n:'All odd ones',ids:all,odd:1});for(const f of META.familles)GROUPS.push(f);
+  const chip=(i,cls)=>{const g=GROUPS[i],b=el('button',cls,g.n.replace('All odd ones','All'));b.appendChild(el('span','',fr(g.ids.length)));b.dataset.g=i;b.setAttribute('aria-pressed','false');b.onclick=()=>{setFilter(-1,i);gpos=0;pick(g.ids[0]);};drw.appendChild(b);};
+  chip(ALLI,'');for(let i=0;i<nOdd;i++)chip(i,'');drw.appendChild(el('i'));for(let i=ALLI+1;i<GROUPS.length;i++)chip(i,'f');
+  $('odd').onclick=()=>setOdd(!document.body.classList.contains('odd'));
+  rebuild();new ResizeObserver(layout).observe(wrap);layout();
+  $('next').disabled=false;go(0);requestAnimationFrame(frame);openHash();
+}
+
+function recenter(now){cyT=card.classList.contains('on')&&W<700&&lay==='O'?Math.max(H*.3,(H-card.offsetHeight-14)/2):H/2;if(now)cy=cyT;}
+function setOdd(on){if(on)closeMiss();document.body.classList.toggle('odd',on);$('odd').setAttribute('aria-pressed',on);if(on){setFilter(-1,0);gpos=0;pick(GROUPS[0].ids[0]);}else{setFilter(-1,-1);pick(-1);}}
+function rebuild(){
+  hiL=[[],[],[],[],[]];dimL=[[],[],[],[],[]];
+  for(let k=0;k<N;k++){const h=fam>=0?inFam[k]:sub?(sub.has(rol[k])?1:0):(only<0||cat[k]===only)?1:0;HI[k]=h;(h?hiL:dimL)[cat[k]].push(k);}
+  wipe=dirty=true;
+}
+function setFilter(c,f){
+  only=c;fam=f;sub=null;$('sub').classList.remove('on');for(const x of [...$('grp').children,...$('sub').children])x.setAttribute('aria-pressed','false');inFam.fill(0);if(f>=0)for(const k of GROUPS[f].ids)inFam[k]=1;
+  [...leg.children].forEach((x,j)=>x.setAttribute('aria-pressed',j===only));leg.classList.toggle('only',only>=0);
+  auto=false;[...drw.children].forEach(x=>x.setAttribute('aria-pressed',x.dataset.g!==undefined&&+x.dataset.g===f));if(sel>=0&&!((f>=0?inFam[sel]:(c<0||cat[sel]===c))))pick(-1);rebuild();
+}
+
+// ---------- Layouts ----------
+function layout(){
+  W=wrap.clientWidth;H=wrap.clientHeight;if(!W||!H||!N)return;
+  dpr=Math.min(window.devicePixelRatio||1,3);
+  for(const c of[cv,ov]){c.width=Math.round(W*dpr);c.height=Math.round(H*dpr);}
+  const padL=14,gut=74,padT=6,gw=W-padL-gut,gh=H-padT-12;
+  // Grid: one square per named asteroid, in numbering order
+  cell=Math.sqrt(gw*gh/N);for(;;){cols=Math.floor(gw/cell);if(Math.ceil(N/cols)*cell<=gh)break;cell-=.02;}
+  for(let k=0;k<N;k++){GX[k]=padL+(k%cols+.5)*cell;GY[k]=padT+(Math.floor(k/cols)+.5)*cell;}
+  gridR=padL+cols*cell;
+  ticks=[[1,0],[1000,I1000],[5000,-1],[20000,I20K],[35000,I35K],[100000,-1],[300000,-1]].map(a=>{let k=a[1];if(k<0){k=0;while(k<N-1&&num[k]<a[0])k++;}return{m:a[0],k:k,y:padT+Math.floor(k/cols)*cell};});
+  // Scale: one cell per numbered asteroid, named or not
+  const T=META.total,uh=gh-34;cu=Math.sqrt(gw*uh/T);for(;;){ucols=Math.floor(gw/cu);if(Math.ceil(T/ucols)*cu<=uh)break;cu-=.002;}
+  for(let k=0;k<N;k++){const n=num[k]-1;UX[k]=padL+(n%ucols+.5)*cu;UY[k]=padT+(Math.floor(n/ucols)+.5)*cu;}
+  uRect=[padL,padT,ucols*cu,Math.ceil(T/ucols)*cu];
+  uTicks=[1,200000,400000,600000,800000].map(m=>({m:m,y:padT+Math.floor((m-1)/ucols)*cu}));
+  // Zoom: the first 1,000 names fill the screen, in numbering order
+  const nZ=I1000,zT=24,zw=W-28,zh=H-zT-24;cz=Math.sqrt(zw*zh/nZ);let zc;for(;;){zc=Math.floor(zw/cz);if(Math.ceil(nZ/zc)*cz<=zh)break;cz-=.05;}
+  for(let k=0;k<N;k++){if(k<nZ){ZX[k]=14+(k%zc+.5)*cz;ZY[k]=zT+(Math.floor(k/zc)+.5)*cz;}else{ZX[k]=GX[k];ZY[k]=GY[k];}}
+  zBot=zT+Math.ceil(nZ/zc)*cz;
+  layoutMap();
+  cx=W/2;cy=H/2;sc=Math.min(W/2-6,H/2-8)/AU_MAX;recenter(1);
+  if(lay==='O')orbits();
+  wipe=dirty=true;
+}
+function layoutMap(){
+  const P=META.pays,cnt=new Array(P.length).fill(0),lists=P.map(()=>[]),others=[];
+  for(let k=0;k<N;k++){if(pays[k]>=0){cnt[pays[k]]++;lists[pays[k]].push(k);}else others.push(k);}
+  rest=others.length;const nP=N-rest;
+  const wide=matchMedia('(min-width:900px) and (orientation:landscape)').matches,sw=Math.min(200,W*.2),sdb=1.2,top=wide?22:8,blockH=wide?Math.ceil(rest/Math.floor(sw/sdb))*sdb:clamp(H*.15,58,112),availH=wide?H-top-16:H-top-blockH-30;
+  const LON0=-128,LON1=158,LAT0=-48,LAT1=66;
+  let kx=(W-20)/(LON1-LON0),ky=Math.min(kx*1.6,availH/(LAT1-LAT0));if(ky<kx)kx=ky;
+  const mw=kx*(LON1-LON0),mh=ky*(LAT1-LAT0),ox=(W-mw)/2,oy=top+(availH-mh)/2;
+  mapP={x:l=>ox+(l-LON0)*kx,y:l=>oy+(LAT1-l)*ky};
+  dm=Math.min(3.2,Math.sqrt(.3*mw*mh/nP));const c=dm*.564;
+  discs=P.map((q,i)=>({i:i,n:cnt[i],name:q[0],x0:mapP.x(q[1]),y0:mapP.y(q[2]),r:c*Math.sqrt(cnt[i])+1})).filter(q=>q.n>0);
+  // Europe holds too many big discs for its size: spread their anchors around its center so they keep their relative positions
+  const EU=discs.filter(q=>{const c=P[q.i];return c[1]>-12&&c[1]<42&&c[2]>35&&c[2]<71;});
+  if(EU.length>3){const ex=mapP.x(13),ey=mapP.y(50),ar=(mapP.x(42)-mapP.x(-12))*(mapP.y(35)-mapP.y(71));let sa=0;for(const q of EU)sa+=Math.PI*q.r*q.r;
+    const kE=clamp(Math.sqrt(1.8*sa/ar),1,3.6);for(const q of EU){q.x0=ex+(q.x0-ex)*kE;q.y0=ey+(q.y0-ey)*kE;}}
+  for(const q of discs){q.x=q.x0;q.y=q.y0;}
+  for(let it=0;it<500;it++){
+    for(let a=0;a<discs.length;a++)for(let b=a+1;b<discs.length;b++){
+      const A_=discs[a],B_=discs[b];let dx=B_.x-A_.x,dy=B_.y-A_.y,d=Math.hypot(dx,dy)||.01;const m=A_.r+B_.r+2;
+      if(d<m){const s=(m-d)/d,wa=B_.r/(A_.r+B_.r);A_.x-=dx*s*wa;A_.y-=dy*s*wa;B_.x+=dx*s*(1-wa);B_.y+=dy*s*(1-wa);}
+    }
+    for(const q of discs){q.x+=(q.x0-q.x)*.02;q.y+=(q.y0-q.y)*.02;q.x=clamp(q.x,q.r+2,W-q.r-2);q.y=clamp(q.y,top+q.r,top+availH-q.r);}
+  }
+  for(const q of discs){
+    const L=lists[q.i].sort((a,b)=>RANK[cat[a]]-RANK[cat[b]]||a-b);
+    for(let j=0;j<L.length;j++){const r=c*Math.sqrt(j+.5),a=j*2.39996323;MX[L[j]]=q.x+r*Math.cos(a);MY[L[j]]=q.y+r*Math.sin(a);}
+  }
+  const bw=wide?sw:W-28;let db=wide?sdb:Math.min(dm,Math.sqrt(bw*blockH/rest)),bc;for(;;){bc=Math.floor(bw/db);if(wide||Math.ceil(rest/bc)*db<=blockH)break;db-=.01;}
+  blockY=H-blockH-4;others.sort((a,b)=>RANK[cat[a]]-RANK[cat[b]]||a-b);
+  for(let j=0;j<rest;j++){MX[others[j]]=14+(j%bc+.5)*db;MY[others[j]]=blockY+(Math.floor(j/bc)+.5)*db;}
+}
+
+// ---------- Orbital mechanics ----------
+// Two-body Keplerian orbits from JPL elements; tiltable orthographic projection.
+function orbits(){
+  const d=t-EPOCH,ca=Math.cos(az),sa=Math.sin(az),ct=Math.cos(th),st=Math.sin(th);
+  for(let k=0;k<N;k++){
+    const e=EC[k];let M=(M0[k]+MM[k]*d)%6.283185307,E=M+e*Math.sin(M);
+    for(let j=0;j<4;j++)E-=(E-e*Math.sin(E)-M)/(1-e*Math.cos(E));
+    const xp=A[k]*(Math.cos(E)-e),yp=BB[k]*Math.sin(E);
+    const x=xp*PX[k]+yp*QX[k],y=xp*PY[k]+yp*QY[k],z=xp*PZ[k]+yp*QZ[k];
+    OX[k]=cx+(x*ca-y*sa)*sc;OY[k]=cy-((x*sa+y*ca)*ct+z*st)*sc;
+  }
+}
+function helio(k,jd,E_){
+  const e=EC[k];let E=E_;if(E===undefined){const M=(M0[k]+MM[k]*(jd-EPOCH))%6.283185307;E=M+e*Math.sin(M);for(let j=0;j<6;j++)E-=(E-e*Math.sin(E)-M)/(1-e*Math.cos(E));}
+  const xp=A[k]*(Math.cos(E)-e),yp=BB[k]*Math.sin(E);
+  return[xp*PX[k]+yp*QX[k],xp*PY[k]+yp*QY[k],xp*PZ[k]+yp*QZ[k]];
+}
+function proj(v){const ca=Math.cos(az),sa=Math.sin(az);return[cx+(v[0]*ca-v[1]*sa)*sc,cy-((v[0]*sa+v[1]*ca)*Math.cos(th)+v[2]*Math.sin(th))*sc];}
+const PLAN=[[1,'Earth',100.46,365.256,.0167,102.94],[1.524,'Mars',355.45,686.98,.0934,336.04],[5.203,'Jupiter',34.4,4332.59,.0484,14.75]];
+function planet(q,jd){ // approximate true longitude and radius
+  const R=Math.PI/180,L=(q[2]+360*(jd-2451545)/q[3])*R,M=L-q[5]*R,nu=M+2*q[4]*Math.sin(M),r=q[0]*(1-q[4]*q[4])/(1+q[4]*Math.cos(nu)),l=nu+q[5]*R;
+  return[r*Math.cos(l),r*Math.sin(l),0,l];
+}
+
+// ---------- Loop ----------
+function view(L,instant){
+  if(L===lay)return;FX.set(CX);FY.set(CY);sFrom=size(lay);prev=lay;lay=L;p=instant?1:0;wipe=dirty=true;
+  recenter();if(L==='O')orbits();else{thT=0;}
+  $('b3d').classList.toggle('on',L==='O');
+  [...$('tabs').querySelectorAll('[data-v]')].forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===L));
+  ov.setAttribute('aria-label',{Z:'The first 1,000 named asteroids in numbering order',G:'Named asteroids in the order they were numbered',M:'People honored, grouped by country',U:'Named asteroids among all numbered asteroids',O:'Named asteroids on their orbits around the Sun'}[L]+', colored by what the name honors');
+}
+function size(L){return L==='Z'?cz*.86:L==='G'?Math.max(cell*.84,cell-.6):L==='U'?Math.max(1,cu*.9):L==='M'?Math.max(1,dm*.72):Math.max(1,Math.min(2,sc*.035));}
+function rev(target,dur){revT=target;if(REDUCED||!dur||target<=reveal){reveal=target;}else revRate=(target-reveal)/dur;dirty=true;}
+const TG={G:()=>GX,U:()=>UX,M:()=>MX,O:()=>OX,Z:()=>ZX},TGY={G:()=>GY,U:()=>UY,M:()=>MY,O:()=>OY,Z:()=>ZY};
+
+function frame(now){
+  const dt=Math.min(.05,(now-last)/1000||0);last=now;let live=dirty;
+  if(p<1){p=Math.min(1,p+dt/DUR);live=true;}
+  if(reveal<revT){reveal=Math.min(revT,reveal+revRate*dt);live=true;}
+  if(Math.abs(cy-cyT)>.5){cy+=(cyT-cy)*Math.min(1,dt*6);wipe=true;live=true;}
+  if(Math.abs(th-thT)>.001){th+=(thT-th)*Math.min(1,dt*5);wipe=true;live=true;}else th=thT;
+  if(lay==='O'){t+=dt*SPEED;orbits();live=true;}
+  if(tide<1){tide=Math.min(1,tide+dt/3.5);live=true;}
+  if(mode==='story'&&STEPS[step].tour&&now-tourT>4800){const L=STEPS[step].tour;tourT=now;tourI=(tourI+1)%L.length;pick(NUMK.get(L[tourI]));}
+  if(auto&&fam>=0&&sel>=0&&now-tourT>5000){const ids=GROUPS[fam].ids;tourT=now;pick(ids[(gpos+1)%ids.length]);}
+  if(live){draw(now);dirty=odirty=false;}else if(odirty){overlay(now);odirty=false;}
+  requestAnimationFrame(frame);
+}
+const fade=L=>lay===L?clamp((p-.55)/.45,0,1):prev===L?clamp(1-p*4,0,1):0;
+
+function draw(now){
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  const trail=lay==='O'&&p>=1&&!wipe&&!drag&&!REDUCED;
+  if(trail){ctx.globalAlpha=1;ctx.fillStyle='rgba(16,16,20,.16)';ctx.fillRect(0,0,W,H);}else if(lay==='O'){ctx.globalAlpha=1;ctx.fillStyle='#101014';ctx.fillRect(0,0,W,H);}else ctx.clearRect(0,0,W,H);
+  wipe=false;
+  let a=fade('U');
+  if(a>0){ctx.globalAlpha=a;ctx.fillStyle='#1c1c23';ctx.fillRect(uRect[0],uRect[1],uRect[2],uRect[3]*tide);if(tide<1){ctx.fillStyle='#ecebe6';ctx.fillRect(uRect[0],uRect[1]+uRect[3]*tide-1,uRect[2],2);}}
+  a=fade('M');
+  if(a>0&&mapP){ctx.globalAlpha=a;ctx.fillStyle='#19191f';ctx.beginPath();for(const r of META.terres){ctx.moveTo(mapP.x(r[0][0]),mapP.y(r[0][1]));for(let j=1;j<r.length;j++)ctx.lineTo(mapP.x(r[j][0]),mapP.y(r[j][1]));ctx.closePath();}ctx.fill();}
+  // Points. While moving or in orbit, draw in interleaved slices so that no color is systematically on top.
+  const TX=TG[lay](),TY=TGY[lay](),ST=.7,pp=p*(1+ST),s0=sFrom,s1=size(lay),moving=p<1,SL=moving||lay==='O'?32:1,rv=Math.ceil(reveal),big=fam>=0;
+  for(const pass of[[dimL,lay==='Z'&&p>=1?.3:.13,false],[hiL,1,big]]){
+    ctx.globalAlpha=pass[1];
+    for(let sl=0;sl<SL;sl++)for(const c of ORDER){
+      const L=pass[0][c];if(!L.length)continue;ctx.fillStyle=pass[2]?'#f4d58a':sub&&sub.size===1&&pass[1]===1?'#ecebe6':COL[c];
+      for(let j=sl;j<L.length;j+=SL){
+        const k=L[j];if(k>=rv)break;let x,y,s;
+        if(moving){let q=pp-ST*k/N;q=q<=0?0:q>=1?1:q*q*(3-2*q);x=FX[k]+(TX[k]-FX[k])*q;y=FY[k]+(TY[k]-FY[k])*q;s=s0+(s1-s0)*q;}else{x=TX[k];y=TY[k];s=s1;}
+        CX[k]=x;CY[k]=y;if(pass[2])s=Math.max(s*2.2,3.4);
+        ctx.fillRect(x-s/2,y-s/2,s,s);
+      }
+    }
+  }
+  ctx.globalAlpha=1;overlay(now);
+}
+
+function halo(text,x,y,align,color){o.textAlign=align||'left';o.lineWidth=3;o.strokeStyle='rgba(16,16,20,.85)';o.strokeText(text,x,y);o.fillStyle=color||'#a5a5b0';o.fillText(text,x,y);}
+function overlay(now){
+  const cover=false;
+  o.setTransform(dpr,0,0,dpr,0,0);o.clearRect(0,0,W,H);o.font='11px system-ui,sans-serif';o.textBaseline='middle';o.lineJoin='round';
+  let a=fade('G');
+  if(a>0){
+    o.globalAlpha=a;o.strokeStyle='#55555f';o.lineWidth=1;o.textAlign='left';
+    for(const k of ticks){if(k.k>=reveal)continue;o.beginPath();o.moveTo(gridR+3,k.y+.5);o.lineTo(gridR+8,k.y+.5);o.stroke();o.fillStyle='#a5a5b0';o.fillText(fr(k.m),gridR+11,k.y+1);}
+    if(reveal>I35K&&(mode!=='story'||STEPS[step].wave)){const y0=ticks[3].y,y1=ticks[4].y;o.strokeStyle='#ecebe6';o.lineWidth=2;o.beginPath();o.moveTo(gridR+4,y0+2);o.lineTo(gridR+4,y1-1);o.stroke();
+      o.fillStyle='#ecebe6';o.fillText('57%',gridR+11,(y0+y1)/2-7);o.fillStyle='#a5a5b0';o.fillText('students &',gridR+11,(y0+y1)/2+7);o.fillText('teachers',gridR+11,(y0+y1)/2+20);}
+    
+  }
+  a=fade('Z');
+  if(a>0){
+    o.globalAlpha=a;o.font='12px system-ui,sans-serif';
+    halo('1 Ceres · 2 Pallas · 3 Juno · 4 Vesta …',14,12,'left','#ecebe6');
+    if(reveal>=I1000)halo('… 1,000 Piazzia, for the man who found Ceres',W-14,zBot+12,'right','#ecebe6');
+    o.font='11px system-ui,sans-serif';
+  }
+  a=fade('U');
+  if(a>0){
+    o.globalAlpha=a;o.strokeStyle='#55555f';o.lineWidth=1;const xr=uRect[0]+uRect[2];
+    for(const k of uTicks){o.beginPath();o.moveTo(xr+3,k.y+.5);o.lineTo(xr+8,k.y+.5);o.stroke();o.fillStyle='#a5a5b0';o.textAlign='left';o.fillText(fr(k.m),xr+11,k.y+1);}
+    const y=uRect[1]+uRect[3]+14;o.fillStyle='#ecebe6';const nn=Math.min(N,Math.ceil(reveal));o.fillText(fr(Math.round(META.total*tide))+' numbered asteroids, one cell each',uRect[0],y);
+    o.fillStyle='#a5a5b0';o.fillText(fr(nn)+' have a name'+(nn===N&&tide>=1?': '+(100*N/META.total).toFixed(1)+'%':''),uRect[0],y+15);
+  }
+  a=fade('M');
+  if(a>0){
+    o.globalAlpha=a;
+    const put=[];for(const q of discs.slice().sort((a,b)=>b.n-a.n)){if(q.r<8)break;const two=q.r>=15,h=two?14:7,hit=nm=>{const w=o.measureText(nm).width/2+3,bx=[q.x-w,q.y-h,q.x+w,q.y+h];return put.some(b=>bx[0]<b[2]&&bx[2]>b[0]&&bx[1]<b[3]&&bx[3]>b[1])?null:bx;};let nm=q.name,bx=hit(nm);if(!bx&&SHORT[nm]){nm=SHORT[nm];bx=hit(nm);}if(!bx)continue;put.push(bx);if(two){halo(nm,q.x,q.y-6,'center','#ecebe6');halo(fr(q.n),q.x,q.y+7,'center','#c9c9d2');}else halo(nm,q.x,q.y,'center','#ecebe6');}
+    if(matchMedia('(min-width:900px) and (orientation:landscape)').matches){halo('No known country,',14,blockY-23,'left');halo('or not a person: '+fr(rest),14,blockY-9,'left');}else halo('No known country, or not a person: '+fr(rest),14,blockY-9,'left');
+  }
+  a=fade('O');
+  if(a>0){
+    o.globalAlpha=a;o.strokeStyle='#3a3a45';o.lineWidth=1;const ct=Math.cos(th);
+    for(const q of PLAN){
+      o.beginPath();o.ellipse(cx,cy,q[0]*sc,Math.max(.5,q[0]*sc*ct),0,0,6.2832);o.stroke();
+      const v=planet(q,t),P=proj(v);o.fillStyle='#ecebe6';o.beginPath();o.arc(P[0],P[1],q[0]>5?3.5:2.2,0,7);o.fill();halo(q[1],P[0],P[1]+(q[1]==='Earth'?12:-9),'center');
+      if(q[0]>5&&!cover)for(const d of[1.0472,-1.0472]){const l=v[3]+d,T=proj([5.9*Math.cos(l),5.9*Math.sin(l),0]);halo('Trojans',clamp(T[0],26,W-26),clamp(T[1],10,H-10),'center');}
+    }
+    o.fillStyle='#f4d58a';o.beginPath();o.arc(cx,cy,3.5,0,7);o.fill();
+    if(cover&&p>=1){o.strokeStyle='rgba(22,182,146,.55)';o.lineWidth=1.2;o.beginPath();for(let j=0;j<=96;j++){const P=proj(helio(0,0,j/96*6.2832));j?o.lineTo(P[0],P[1]):o.moveTo(P[0],P[1]);}o.stroke();
+      const R=CX[0]>W-120;o.fillStyle=COL[2];o.beginPath();o.arc(CX[0],CY[0],3,0,7);o.fill();o.strokeStyle='#ecebe6';o.lineWidth=1.5;o.beginPath();o.arc(CX[0],CY[0],8+3*Math.sin(now/350),0,7);o.stroke();
+      o.font='13px system-ui,sans-serif';halo('Ceres, no. 1',CX[0]+(R?-17:17),CY[0]+2,R?'right':'left','#ecebe6');o.font='11px system-ui,sans-serif';}
+    const dte=new Date((t-2440587.5)*864e5);
+    if(!cover)halo(dte.toLocaleDateString('en-US',{month:'long',year:'numeric',timeZone:'UTC'}),14,14,'left');
+    if(!cover&&!card.classList.contains('on'))halo(far+' distant objects out of frame',14,H-10,'left');
+    if(sel>=0&&p>=1){o.strokeStyle='rgba(255,255,255,.75)';o.lineWidth=1.2;o.beginPath();for(let j=0;j<=96;j++){const P=proj(helio(sel,0,j/96*6.2832));j?o.lineTo(P[0],P[1]):o.moveTo(P[0],P[1]);}o.stroke();
+      const e=planet(PLAN[0],t),E=proj(e),v=helio(sel,t),dk=Math.hypot(v[0]-e[0],v[1]-e[1],v[2])*AUKM;
+      o.setLineDash([3,4]);o.strokeStyle='rgba(244,213,138,.85)';o.beginPath();o.moveTo(E[0],E[1]);o.lineTo(CX[sel],CY[sel]);o.stroke();o.setLineDash([]);
+      halo(dte.toLocaleDateString('en-US',{month:'short',year:'numeric',timeZone:'UTC'})+': '+km(dk),(E[0]+CX[sel])/2,(E[1]+CY[sel])/2-8,'center','#f4d58a');}
+  }
+  o.globalAlpha=1;
+  if(fam>=0){const ids=GROUPS[fam].ids;if(ids.length<=12){
+    o.strokeStyle='rgba(255,255,255,.35)';o.lineWidth=1;o.beginPath();ids.forEach((k,j)=>j?o.lineTo(CX[k],CY[k]):o.moveTo(CX[k],CY[k]));o.stroke();
+    const put=[];for(const k of ids){let x=CX[k]+6,y=CY[k]-7;while(put.some(q=>Math.abs(q[0]-x)<70&&Math.abs(q[1]-y)<12))y+=13;put.push([x,y]);halo(nam[k],x,y,'left','#ecebe6');}}}
+  if(sel>=0&&sel<reveal){const q=Math.max(size(lay)*(fam>=0?2.2:1)+5,11),x=CX[sel]-q/2,y=CY[sel]-q/2;o.fillStyle=fam>=0?'#f4d58a':COL[cat[sel]];o.fillRect(x,y,q,q);o.strokeStyle='#fff';o.lineWidth=1.5;o.strokeRect(x,y,q,q);}
+}
+
+// ---------- Selection, search ----------
+function nearest(x,y,max){let best=-1,bd=max*max;const rv=Math.ceil(reveal);for(let k=0;k<rv;k++){if(!HI[k])continue;const d=(CX[k]-x)**2+(CY[k]-y)**2;if(d<bd){bd=d;best=k;}}return best;}
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;}
+function pick(k){
+  sel=k;odirty=true;card.innerHTML='';
+  if(k<0){auto=false;card.classList.remove('on');recenter();return;}
+  const h=el('h2','',nam[k]);h.appendChild(el('small','','No. '+fr(num[k])));
+  const r=el('div','role');const sw=el('i');sw.style.background=COL[cat[k]];r.append(sw,document.createTextNode(ODDOF.has(k)?'Odd ones: '+ODDOF.get(k):META.roles[rol[k]]));
+  const jd=Date.now()/864e5+2440587.5,v=helio(k,jd),e=planet(PLAN[0],jd),dist=Math.hypot(v[0]-e[0],v[1]-e[1],v[2])*AUKM,yrs=Math.pow(A[k],1.5);
+  const sky=el('p','sky');
+  const x=el('button','x','×');x.setAttribute('aria-label','Close');x.onclick=()=>pick(-1);
+  const note=NOTE.get(k);card.classList.toggle('odd',ODDOF.has(k));card.append(x,h,r,el('p',ODDOF.has(k)?'note':'',note||txt[k]||'No citation found.'));
+  // Size: measured for the largest bodies, otherwise estimated from brightness (see init)
+  const D=Dm[k],ds=D>=100?fr(Math.round(D/10)*10)+' km':D>=10?Math.round(D)+' km':D>=1?D.toFixed(1)+' km':fr(Math.max(50,Math.round(D*20)*50))+' m';
+  const rk=rankH[k],pc=Math.round(100*(N-1-rk)/(N-1));
+  sky.textContent=(BIG[num[k]]?'About ':'Roughly ')+ds+' wide, '+(rk<6?'no. '+(rk+1)+' by size here':rk<10?'one of the 10 largest here':rk<100?'one of the 100 largest here':pc>=50?'bigger than '+pc+'% of the others':pc>=1?'smaller than '+(100-pc)+'% of the others':'one of the smallest here')+'. Tonight: '+km(Math.round(dist/10)*10)+' from Earth. One lap of the Sun: '+(yrs<20?yrs.toFixed(1):fr(Math.round(yrs)))+' years.';
+  card.append(sky);
+  // Share: a link that reopens the page on this asteroid
+  const sh=el('button','sh','Share this asteroid');sh.onclick=()=>{const url=location.href.split('#')[0]+'#'+num[k],tx='Asteroid '+num[k]+' '+nam[k]+': '+(note||txt[k]||'');
+    if(navigator.share)navigator.share({title:'Asteroid '+nam[k],text:tx,url:url}).catch(()=>{});
+    else if(navigator.clipboard)navigator.clipboard.writeText(url).then(()=>{sh.textContent='Link copied';},()=>{sh.textContent=url;});else sh.textContent=url;};
+  card.append(sh);if(mode==='explore')try{history.replaceState(null,'','#'+num[k]);}catch(_){}
+  if(fam>=0&&mode!=='story'){const ids=GROUPS[fam].ids,j=ids.indexOf(k);if(j>=0){gpos=j;
+    const g=el('div','gn'),a=el('button','','‹'),b=el('button','','›');a.setAttribute('aria-label','Previous in this collection');b.setAttribute('aria-label','Next in this collection');
+    a.onclick=()=>pick(ids[(gpos+ids.length-1)%ids.length]);b.onclick=()=>pick(ids[(gpos+1)%ids.length]);
+    const c=el('button','',auto?'❚❚':'▶');c.setAttribute('aria-label',auto?'Pause the tour':'Play a guided tour of this collection');c.onclick=()=>{auto=!auto;tourT=performance.now();pick(sel);};
+    g.append(a,el('span','',GROUPS[fam].n+' · '+(j+1)+' / '+ids.length),c,b);card.append(g);}}
+  card.classList.add('on');recenter();
+}
+// Animated strip for "How a rock gets a name": blink, track, number, name
+const STARS=(()=>{const r=mul(7),a=[];for(let i=0;i<60;i++)a.push([r(),r(),.5+r()*.9,.25+r()*.6]);return a;})();
+function at(e){const b=ov.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top];}
+ov.addEventListener('pointerdown',e=>{const m=at(e);down={x:m[0],y:m[1],az:az,th:th};drag=false;try{ov.setPointerCapture(e.pointerId);}catch(_){}});
+ov.addEventListener('pointermove',e=>{
+  if(!N)return;const m=at(e);
+  if(down){if(lay==='O'&&p>=1){if(!drag&&Math.hypot(m[0]-down.x,m[1]-down.y)>6)drag=true;if(drag){az=down.az+(m[0]-down.x)*.008;th=thT=clamp(down.th-(m[1]-down.y)*.006,0,1.45);wipe=true;sync3d();}}return;}
+  if(e.pointerType==='mouse'&&p>=1){const k=nearest(m[0],m[1],8);if(k>=0&&k!==sel)pick(k);}
+});
+ov.addEventListener('pointerup',e=>{if(down&&!drag&&p>=1){const m=at(e);pick(nearest(m[0],m[1],e.pointerType==='mouse'?10:18));}down=null;drag=false;});
+ov.addEventListener('pointercancel',()=>{down=null;drag=false;});
+function sync3d(){const on=thT>.05;$('b3d').setAttribute('aria-pressed',on);$('b3d').textContent=on?'Top view':'Tilt to 3D';}
+$('b3d').onclick=()=>{thT=thT>.05?0:1.08;sync3d();};
+
+const q=$('q'),sug=$('sug');
+q.addEventListener('input',()=>{
+  const s=norm(q.value.trim());sug.innerHTML='';if(s.length<2)return;
+  const a=[],b=[];for(let k=0;k<N&&a.length<6;k++){const n=nrm[k];if(n.startsWith(s))a.push(k);else if(b.length<6&&n.includes(s))b.push(k);}
+  const res=a.concat(b).slice(0,6);
+  if(!res.length){const d=el('div','none');d.append('No asteroid called ',el('b','',q.value.trim()),'. Not yet: '+fr(META.total-N)+' numbered asteroids still have no name.');sug.appendChild(d);return;}
+  for(const k of res){const bt=el('button','',nam[k]);bt.appendChild(el('small','','No. '+fr(num[k])+' · '+META.roles[rol[k]]));bt.onclick=()=>{closeMiss();sug.innerHTML='';q.value=nam[k];q.blur();setOdd(false);view('O');pick(k);};sug.appendChild(bt);}
+});
+q.addEventListener('keydown',e=>{if(e.key==='Enter'&&sug.firstChild&&sug.firstChild.click)sug.firstChild.click();});
+$('rnd').onclick=()=>{closeMiss();sug.innerHTML='';let k=-1;for(let j=0;j<400;j++){const c=Math.floor(Math.random()*N);if(HI[c]&&txt[c]&&c!==sel){k=c;break;}}if(k>=0)pick(k);};
+$('tabs').addEventListener('click',e=>{const v=e.target.dataset&&e.target.dataset.v;if(v){closeMiss();view(v);}});
+
+const MISS=[["Film directors","film directors",[["Walt Disney",4017,1],["Alfred Hitchcock",7032,1],["Andy Warhol",6701,1],["Akira Kurosawa",254749,1],["Steven Spielberg",25930,0],["Ingmar Bergman",10378,1],["Federico Fellini",5150,1],["Stanley Kubrick",10221,1],["Woody Allen",0,0],["Sergei Eisenstein",0,1],["Satyajit Ray",0,1],["George Lucas",28600,0],["Quentin Tarantino",0,0],["James Cameron",0,0],["Martin Scorsese",0,0],["Roman Polanski",0,0],["Hayao Miyazaki",8883,0],["David Lynch",262876,1],["Francis Ford Coppola",0,0],["Andrei Tarkovsky",3345,1],["Peter Jackson",0,0],["Jacques Cousteau",6542,1],["Jean-Luc Godard",0,1],["François Truffaut",0,1],["Pedro Almodóvar",0,0],["Tim Burton",0,0],["Leni Riefenstahl",0,1],["Ridley Scott",0,0],["Luis Buñuel",0,1],["John Ford",0,1],["Miloš Forman",11333,1],["Sergio Leone",0,1],["Bernardo Bertolucci",0,1],["Oliver Stone",0,0],["Ang Lee",64291,0],["Frank Capra",0,1],["Vittorio De Sica",0,1],["Lars von Trier",0,0],["Billy Wilder",0,1],["Terry Gilliam",9619,0],["Emir Kusturica",642097,0],["Luc Besson",0,0],["Elia Kazan",0,1],["D. W. Griffith",0,1],["Michelangelo Antonioni",0,1],["Georges Méliès",244932,1],["Wim Wenders",0,0],["Sydney Pollack",0,1],["Andrzej Wajda",0,1],["Steven Soderbergh",0,0]]],["Singers","singers",[["Michael Jackson",0,1],["Shakira",0,0],["Basshunter",0,0],["Elvis Presley",17059,1],["Madonna",34760,0],["Bob Dylan",337044,0],["Taylor Swift",0,0],["Louis Armstrong",9179,1],["Freddie Mercury",17473,1],["Eminem",0,0],["Céline Dion",0,0],["Lana Del Rey",0,0],["Rihanna",0,0],["Anggun",0,0],["Jim Morrison",0,1],["Britney Spears",0,0],["Agnez Mo",0,0],["Édith Piaf",3772,1],["Ariana Grande",332884,0],["Miley",0,0],["Frank Sinatra",7934,1],["Jennifer Lopez",0,0],["Katy Perry",0,0],["Avril Lavigne",0,0],["Adele",0,0],["Whitney Houston",0,1],["Demi Lovato",0,0],["Amy Winehouse",0,1],["Leonard Cohen",24732,1],["Kurt Cobain",0,1],["Valery Leontiev",0,0],["Mariah Carey",0,0],["Billie Eillish",0,0],["Kylie Minogue",0,0],["Bing Crosby",2825,1],["Cher",0,0],["Johnny Cash",10505,1],["Elton John",0,0],["Vladimir Vysotsky",2374,1],["Aretha Franklin",249516,1],["Lila Downs",0,0],["Enya",6433,0],["Tina Turner",0,1],["Barbra Streisand",0,0],["Umm Kulthum",0,1],["Björk",0,0],["Kanye West",0,0],["Alla Pugacheva",0,0],["Bruce Springsteen",23990,0],["Ray Charles",0,1]]],["Writers","writers",[["William Shakespeare",2985,1],["Leo Tolstoy",2810,1],["Johann Wolfgang von Goethe",3047,1],["Dante Alighieri",2999,1],["Victor Hugo",2106,1],["Voltaire",5676,1],["Fyodor Dostoyevsky",3453,1],["Mark Twain",2362,1],["Charles Dickens",4370,1],["Miguel de Cervantes",79144,1],["Rabindranath Tagore",7855,1],["Virgil",2798,1],["Hans Christian Andersen",2476,1],["Alexander Pushkin",2208,1],["Franz Kafka",3412,1],["Anton Chekhov",2369,1],["Molière",3046,1],["Oscar Wilde",12258,1],["Edgar Allan Poe",17427,1],["Lord Byron",3306,1],["Sophocles",2921,1],["Gabriel García Márquez",12353,1],["Ernest Hemingway",3656,1],["James Joyce",5418,1],["John Paul II",0,1],["J. R. R. Tolkien",2675,1],["Ovid",2800,1],["Matsuo Bashō",10829,1],["Agatha Christie",0,1],["Li Bai",110288,1],["Jorge Luis Borges",11510,1],["Marcel Proust",26883,1],["Jules Verne",5231,1],["George Bernard Shaw",0,1],["Arthur Conan Doyle",7016,1],["Geoffrey Chaucer",2984,1],["Friedrich Schiller",3079,1],["J. K. Rowling",43844,0],["Maxim Gorky",2768,1],["Charles Baudelaire",18611,1],["Virginia Woolf",0,1],["Honoré de Balzac",18430,1],["Kalidasa",0,1],["Naguib Mahfouz",0,1],["Alexandre Dumas",9059,1],["Horace",4294,1],["Henrik Ibsen",5696,1],["Antoine de Saint-Exupéry",2578,1],["H. G. Wells",0,1],["Heinrich Heine",7109,1]]],["Painters","painters",[["Vincent van Gogh",4457,1],["Pablo Picasso",4221,1],["Rembrandt",4511,1],["Frida Kahlo",27792,1],["Raphael",9957,1],["Francisco Goya",6592,1],["Peter Paul Rubens",10151,1],["Diego Velázquez",155438,1],["Claude Monet",6676,1],["Paul Cézanne",6674,1],["Paul Gauguin",10136,1],["Jean-Auguste-Dominique Ingres",12611,1],["Auguste Rodin",6258,1],["Eugène Delacroix",10310,1],["Edvard Munch",5699,1],["Jackson Pollock",5800,1],["Édouard Manet",11984,1],["Johannes Vermeer",4928,1],["Caravaggio",12148,1],["El Greco",0,1],["Pierre-Auguste Renoir",6677,1],["Sandro Botticelli",29361,1],["Titian",9905,1],["Donatello",6056,1],["Gustav Klimt",16445,1],["Joan Miró",4329,1],["Wassily Kandinsky",2662,1],["Giotto",7367,1],["Henri de Toulouse-Lautrec",11506,1],["Jacques-Louis David",0,1],["Camille Pissarro",0,1],["Hieronymus Bosch",24999,1],["Mary Cassatt",6936,1],["Marcel Duchamp",0,1],["Ilya Repin",2468,1],["Nicolas Poussin",0,1],["Pieter Bruegel the Elder",9664,1],["Caspar David Friedrich",5296,1],["Piet Mondrian",15468,1],["Giorgio Vasari",216757,1],["Gustave Courbet",8238,1],["J. M. W. Turner",0,1],["Amedeo Modigliani",349862,1],["Jan van Eyck",9561,1],["Georges Braque",0,1],["Jacopo Tintoretto",9906,1],["William Hogarth",12613,1],["Jean-Baptiste Camille Corot",6672,1],["Gian Lorenzo Bernini",14498,1],["Berthe Morisot",6935,1]]],["Composers","composers",[["Wolfgang Amadeus Mozart",1034,1],["Ludwig van Beethoven",1815,1],["Johann Sebastian Bach",1814,1],["Richard Wagner",3992,1],["Frédéric Chopin",3784,1],["Pyotr Ilyich Tchaikovsky",2266,1],["Giuseppe Verdi",3975,1],["Franz Schubert",3917,1],["Antonio Vivaldi",4330,1],["Igor Stravinsky",4382,1],["George Frideric Handel",3826,1],["Johannes Brahms",1818,1],["Joseph Haydn",3941,1],["Gustav Mahler",4406,1],["Antonín Dvořák",2055,1],["Giacomo Puccini",4579,1],["Hector Berlioz",69288,1],["Claude Debussy",4492,1],["Robert Schumann",4003,1],["Franz Liszt",3910,1],["Felix Mendelssohn",3954,1],["Giovanni Pierluigi da Palestrina",4850,1],["William Herschel",2000,1],["Edvard Grieg",4872,1],["Gioachino Rossini",8181,1],["Maurice Ravel",4727,1],["Niccolò Paganini",2859,1],["Dmitri Shostakovich",2669,1],["Jean Sibelius",1405,1],["Jacques Offenbach",10820,1],["Georges Bizet",343134,1],["Béla Bartók",4132,1],["Stefania Turkevych-Lukiianovych",0,1],["Sergei Prokofiev",0,1],["Ennio Morricone",152188,1],["Bedřich Smetana",2047,1],["Nikolai Rimsky-Korsakov",4534,1],["Richard Strauss",5039,1],["Alexander Borodin",6780,1],["Hans Zimmer",495253,0],["Sergei Rachmaninoff",4345,1],["Anton Bruckner",3955,1],["Johann Strauss II",4559,1],["Claudio Monteverdi",5063,1],["Modest Petrovich Mussorgsky",1059,1],["Duke Ellington",3156,1],["George Gershwin",8249,1],["Arnold Schoenberg",4527,1],["John Cale",0,0],["Erik Satie",9438,1]]],["Philosophers","philosophers",[["Aristotle",6123,1],["Confucius",7853,1],["Karl Marx",2807,1],["Plato",5451,1],["The Buddha",0,1],["Socrates",5450,1],["Friedrich Nietzsche",7014,1],["Immanuel Kant",7083,1],["René Descartes",3587,1],["Jean-Jacques Rousseau",2950,1],["Adam Smith",12838,1],["Laozi",7854,1],["John Locke",7010,1],["Pythagoras",6143,1],["Thomas Aquinas",73687,1],["Albert Camus",12696,1],["Cicero",9446,1],["Jean-Paul Sartre",11384,1],["Friedrich Engels",29829,1],["Georg Wilhelm Friedrich Hegel",14845,1],["Simone de Beauvoir",11385,1],["Francis Bacon",2940,1],["Bertrand Russell",13053,1],["Benedictus de Spinoza",7142,1],["Arthur Schopenhauer",7015,1],["Ludwig Wittgenstein",0,1],["Max Weber",0,1],["Plutarch",6615,1],["Thales",6001,1],["Thomas Hobbes",7012,1],["Seneca",2608,1],["David Hume",7009,1],["Ralph Waldo Emerson",0,1],["Democritus",6129,1],["Epicurus",5954,1],["John Stuart Mill",0,1],["Umberto Eco",13069,1],["Giordano Bruno",5148,1],["Denis Diderot",5351,1],["Martin Heidegger",0,1],["Heraclitus",5204,1],["Mikhail Bakunin",0,1],["Swami Vivekananda",0,1],["Henri Bergson",0,1],["Thomas Paine",0,1],["Galen",0,1],["Auguste Comte",0,1],["Thomas More",37630,1],["Zhu Xi",0,1],["Hannah Arendt",100027,1]]],["Physics & maths","physicists and mathematicians",[["Albert Einstein",2001,1],["Isaac Newton",8000,1],["Archimedes",3600,1],["Nicolaus Copernicus",1322,1],["Gottfried Wilhelm Leibniz",5149,1],["Carl Friedrich Gauss",1001,1],["Euclid",4354,1],["Blaise Pascal",4500,1],["Leonhard Euler",2002,1],["Johannes Kepler",1134,1],["Niels Bohr",3948,1],["Max Planck",1069,1],["Ernest Rutherford",5311,1],["Enrico Fermi",8103,1],["Omar Khayyám",3095,1],["Muḥammad ibn Musa al-Khwarizmi",11156,1],["David Hilbert",12022,1],["Erwin Schrödinger",13092,1],["James Clerk Maxwell",12760,1],["Richard Feynman",7495,1],["Wilhelm Röntgen",6401,1],["James Prescott Joule",12759,1],["Ada Lovelace",232923,1],["Joseph Fourier",10101,1],["Henri Poincaré",2021,1],["J. Robert Oppenheimer",67085,1],["Brahmagupta",0,1],["Pierre-Simon Laplace",4628,1],["Fibonacci",6765,1],["Paul Dirac",5997,1],["John von Neumann",22824,1],["Christiaan Huygens",2801,1],["Joseph John Thomson",0,1],["Max Born",13954,1],["André-Marie Ampère",10183,1],["Chandrasekhara Venkata Raman",55753,1],["Hendrik Lorentz",29208,1],["Jean Le Rond d'Alembert",5956,1],["Kurt Gödel",3366,1],["Georg Cantor",16246,1],["Andrei Sakharov",1979,1],["Pierre de Fermat",12007,1],["Charles Babbage",11341,1],["Heinrich Hertz",16761,1],["Bernhard Riemann",4167,1],["Eratosthenes",3251,1],["Antoine Henri Becquerel",6914,1],["Srinivasa Ramanujan",4130,1],["Ibn al-Haytham",59239,1],["Albert Abraham Michelson",27758,1]]]];
+let missD=0,missX=false;
+function missing(){
+  const box=$('miss');if(!box)return;box.innerHTML='';const[,who,ALL]=MISS[missD],P=missX?ALL.filter(p=>p[2]):ALL,no=P.filter(p=>!p[1]).length;
+  const nav=el('div','dom');MISS.forEach((d,i)=>{const b=el('button','',d[0]);b.setAttribute('aria-pressed',i===missD);b.onclick=()=>{missD=i;missing();};nav.appendChild(b);});
+  const w=el('div','dom who');[['All',false],['Deceased only',true]].forEach(([t,v])=>{const b=el('button','',t);b.setAttribute('aria-pressed',missX===v);b.onclick=()=>{missX=v;missing();};w.appendChild(b);});
+  const h=el('h3');h.append(el('b','',String(no)),' of the '+P.length+(missX?' deceased '+who+' in the top 50':' best-known '+who)+' have no asteroid');
+  const g=el('div','g');for(const[name,num]of P){const b=el('button',num?'':'no');b.append(el('i','',num?String(num):'\u00a0'),name);if(num){b.title='Show asteroid No. '+fr(num);b.onclick=()=>{const k=NUMK.get(num);if(k===undefined)return;if(mode!=='explore')setMode('explore',1);closeMiss();setFilter(-1,-1);view('O',1);[...$('tabs').querySelectorAll('[data-v]')].forEach(x=>x.setAttribute('aria-pressed',x.dataset.v==='O'));pick(k);};}else b.setAttribute('aria-label',name+': no asteroid');g.appendChild(b);}
+  box.append(nav,w,h,g,el('p','','Engraved plate: has an asteroid, with its number. Tap it to see it. Empty plate: none. Best-known means present in the most Wikipedia languages (Wikidata, December 2026), sorted by first profession. Checked against the names and the reasons given for them, so a miss is possible.'));
+}
+function openMiss(){if(mode!=='explore')setMode('explore',1);document.body.classList.remove('odd');document.body.classList.add('miss');pick(-1);$('mtab').setAttribute('aria-pressed',true);[...$('tabs').querySelectorAll('[data-v]')].forEach(x=>x.setAttribute('aria-pressed','false'));const d=$('dia');d.innerHTML='<div id="miss"></div>';d.classList.add('on');d.scrollTop=0;missing();}
+function closeMiss(){if(!document.body.classList.contains('miss'))return;document.body.classList.remove('miss');$('mtab').setAttribute('aria-pressed',false);$('dia').classList.remove('on');$('dia').innerHTML='';}
+$('mtab').onclick=openMiss;
+// ---------- Story ----------
+const HOW="<ol id=\"strip\"><li><svg viewBox=\"0 0 120 64\" role=\"img\" aria-label=\"A dot has moved between two photos\"><circle cx=\"14\" cy=\"16\" r=\"1.2\" fill=\"#ecebe6\" opacity=\".45\"/><circle cx=\"38\" cy=\"48\" r=\"1\" fill=\"#ecebe6\" opacity=\".45\"/><circle cx=\"86\" cy=\"12\" r=\"1.4\" fill=\"#ecebe6\" opacity=\".45\"/><circle cx=\"104\" cy=\"52\" r=\"1\" fill=\"#ecebe6\" opacity=\".45\"/><circle cx=\"62\" cy=\"30\" r=\"1\" fill=\"#ecebe6\" opacity=\".45\"/><circle cx=\"44\" cy=\"34\" r=\"3.5\" fill=\"none\" stroke=\"#a5a5b0\" stroke-dasharray=\"2 2\"/><path d=\"M50 34H70\" stroke=\"#a5a5b0\" stroke-width=\"1.5\"/><path d=\"M68 30l6 4-6 4z\" fill=\"#a5a5b0\"/><circle cx=\"82\" cy=\"34\" r=\"4\" fill=\"#fff\"/><\/svg><b><em>1<\/em>Spotted<\/b><span class=\"tag\">2001 DA42<\/span><p>A dot moves between two photos. It gets a provisional label.<\/p><\/li><li><svg viewBox=\"0 0 120 64\" role=\"img\" aria-label=\"The same dot seen at several points of one orbit\"><circle cx=\"14\" cy=\"16\" r=\"1.2\" fill=\"#ecebe6\" opacity=\".45\"/><circle cx=\"38\" cy=\"48\" r=\"1\" fill=\"#ecebe6\" opacity=\".45\"/><circle cx=\"86\" cy=\"12\" r=\"1.4\" fill=\"#ecebe6\" opacity=\".45\"/><circle cx=\"104\" cy=\"52\" r=\"1\" fill=\"#ecebe6\" opacity=\".45\"/><circle cx=\"62\" cy=\"30\" r=\"1\" fill=\"#ecebe6\" opacity=\".45\"/><ellipse cx=\"60\" cy=\"34\" rx=\"44\" ry=\"22\" fill=\"none\" stroke=\"#a5a5b0\" stroke-dasharray=\"3 4\"/><circle cx=\"60\" cy=\"34\" r=\"6\" fill=\"#f4d58a\"/><circle cx=\"22\" cy=\"23\" r=\"3\" fill=\"#fff\"/><circle cx=\"48\" cy=\"13\" r=\"3\" fill=\"#fff\"/><circle cx=\"86\" cy=\"16\" r=\"3\" fill=\"#fff\"/><circle cx=\"103\" cy=\"39\" r=\"3\" fill=\"#fff\"/><\/svg><b><em>2<\/em>Tracked<\/b><span class=\"tag\">for years<\/span><p>Seen again on several returns, usually four, until its orbit is secure.<\/p><\/li><li><svg viewBox=\"0 0 120 64\" role=\"img\" aria-label=\"A number on a card\"><rect x=\"22\" y=\"14\" width=\"76\" height=\"36\" rx=\"5\" fill=\"none\" stroke=\"#ecebe6\" stroke-width=\"2\"/><text x=\"60\" y=\"38\" font-size=\"17\" fill=\"#ecebe6\" font-family=\"ui-monospace,Menlo,Consolas,monospace\" text-anchor=\"middle\">25924<\/text><\/svg><b><em>3<\/em>Numbered<\/b><span class=\"tag\">(25924) 2001 DA42<\/span><p>It joins the official list. Most asteroids stop here.<\/p><\/li><li><svg viewBox=\"0 0 120 64\" role=\"img\" aria-label=\"The name Douglasadams on a gold card\"><rect x=\"10\" y=\"12\" width=\"100\" height=\"40\" rx=\"5\" fill=\"#f4d58a\"/><text x=\"60\" y=\"36\" font-size=\"12\" font-weight=\"700\" fill=\"#101014\" font-family=\"ui-monospace,Menlo,Consolas,monospace\" text-anchor=\"middle\">Douglasadams<\/text><\/svg><b><em>4<\/em>Named<\/b><span class=\"tag\">25924 Douglasadams<\/span><p>The discoverer has ten years to propose a name and say why. The International Astronomical Union votes.<\/p><\/li><\/ol>";
+const RULES='<ol><li class="no"><i></i><b>More than 16 characters</b><p>Hence run-together names like Sheldoncooper or Veproknedlozelo.</p></li><li class="no"><i></i><b>Unpronounceable, offensive, or too close to an existing name</b></li><li class="no"><i></i><b>Advertising</b><p>Commercial names are out.</p></li><li class="no"><i></i><b>Politicians and soldiers</b><p>Not until 100 years after their death.</p></li><li class="no"><i></i><b>Pets</b><p>Discouraged ever since an astronomer named no. 2,309 after his cat, Mr. Spock, in 1985.</p></li></ol><p class="src">Rules of the IAU Working Group on Small Bodies Nomenclature.</p>';
+const STEPS=[
+ {h:'How a rock gets a name',t:'<b>26,690</b> asteroids have names, including a cat and a potato. Most never get one.',dia:HOW,go(){view('G',1);rev(1);setFilter(-1,-1);}},
+ {h:'First, the gods',t:'The first 1,000 names, one square each. No. 1, found in 1801, is <b>Ceres</b>, goddess of the harvest. Mythology, in green: <b>35%</b>. We read the reason given for 25,393 names, and colored each one.',go(){const z=lay!=='G'||reveal<=1;setFilter(2,-1);view('Z',z);rev(I1000,2.5);}},
+ {h:'Then, each other',t:'Zoom out to no. 20,000. Discoverers honor their peers: <b>30%</b> of the people honored are astronomers. Add 975 relatives, 241 of them wives.',go(){view('G');setFilter(1,-1);rev(I20K,4);}},
+ {h:'2001: the wave',t:'An MIT lab’s robotic telescope finds asteroids by the thousand. The lab gives its names to science fair winners and their teachers. From no. 20,001 to no. 35,000, they make up <b>57%</b>.',wave:1,go(){view('G');setFilter(0,-1);rev(I35K+1,4);}},
+ {h:'The sky has an accent',t:'Now the people, by country. The <b>United States</b> dwarfs everyone, and the orange core of its circle is those students. Country is known for only 59% of the people.',go(){rev(N);setFilter(-1,-1);view('M');}},
+ {h:'Machines find, people name',t:'Every numbered asteroid, one cell each. Only <b>3%</b> have a name. It takes a person to propose one and write why. Telescopes have no such limit: <b>1.5 million</b> asteroids are known, and a new observatory should add 3 to 4 million. Enough people to honor, not enough time to tell their stories.',go(){setFilter(-1,-1);view('U');if(!REDUCED){tide=0;reveal=0;}rev(N,9);}},
+ {h:'Who is missing?',t:'Take the 50 best-known people in a field. How many made it up there? It depends a lot on the field.',dia:'<div id="miss"></div>',miss:1,go(){view('G',1);rev(N);setFilter(-1,-1);}},
+ {h:'What you cannot call it',t:'Almost anything goes. A few things do not.',dia:RULES,go(){view('G',1);rev(N);setFilter(-1,-1);}},
+ {h:'And then, the odd ones',t:'Read the reasons one by one and you find jokes. Numbers that hide a pun, names spelled backwards, a cat, a potato, four barbers. We kept <b>#ODD</b> of them.',tour:[3142,1227,112339,6891,88705,46610,2353],go(){rev(N);view('G');setFilter(-1,ALLI);}},
+ {h:'They are all up there',t:'Each dot follows its real orbit, 45 days per second. The green swarms ahead of and behind Jupiter are the <b>Trojans</b>, still named for heroes of the Trojan War. Is there an asteroid with your name? Tap <b>Explore</b> to search, or go back to the <b>Odd ones</b>.',go(){rev(N);setFilter(-1,-1);view('O');}}
+];
+function go(i){
+  step=clamp(i,0,STEPS.length-1);const s=STEPS[step];pick(-1);tide=1;s.go();
+  $('story').innerHTML='<span class="k">'+s.h+'</span>'+s.t.replace('#ODD',GROUPS[ALLI]?GROUPS[ALLI].ids.length:'');
+  const d=$('dia');d.innerHTML=s.dia||'';d.classList.toggle('on',!!s.dia);d.scrollTop=0;document.body.classList.toggle('dia',!!s.dia);
+  if(s.miss){missD=0;missX=false;missing();}
+  if(s.tour){tourI=0;tourT=performance.now();pick(NUMK.get(s.tour[0]));}
+  $('prev').disabled=step===0;$('next').textContent=step===STEPS.length-1?'Explore':'Next';$('cnt').innerHTML=STEPS.map((_,j)=>'<i'+(j<=step?' class="on"':'')+'></i>').join('');$('cnt').setAttribute('aria-label','Step '+(step+1)+' of '+STEPS.length);document.body.classList.toggle('s0',step===0);dirty=true;
+}
+function openHash(){const m=/^#(\d+)$/.exec(location.hash),k=m?NUMK.get(+m[1]):undefined;if(k===undefined)return;setMode('explore',1);view('O',1);pick(k);}
+addEventListener('hashchange',()=>{if(N&&(sel<0||num[sel]!==+location.hash.slice(1)))openHash();});
+function setMode(m,quiet){document.body.classList.remove('miss');$('mtab').setAttribute('aria-pressed',false);mode=m;document.body.className=m;$('odd').setAttribute('aria-pressed',false);if(m==='explore'){$('dia').classList.remove('on');tide=1;setFilter(-1,-1);rev(N);pick(-1);if(lay==='Z'||(lay!=='O'&&step<3))view('G');[...$('tabs').querySelectorAll('[data-v]')].forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===lay));}if(m==='explore'&&!quiet)setOdd(true);requestAnimationFrame(layout);}
+$('next').onclick=()=>step===STEPS.length-1?setMode('explore'):go(step+1);
+$('prev').onclick=()=>go(step-1);
+$('skip').onclick=()=>{step=0;setMode('explore');};
+$('again').onclick=()=>{setMode('story');thT=0;sync3d();q.value='';sug.innerHTML='';reveal=0;go(0);};
+document.querySelectorAll('[data-about]').forEach(b=>b.onclick=()=>$('about').showModal());
+$('about').addEventListener('click',e=>{if(e.target.id==='about'||e.target.dataset.close!==undefined)$('about').close();});
+addEventListener('keydown',e=>{if(mode!=='story'||e.target.tagName==='INPUT')return;if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft'&&step>0)go(step-1);});
+</script>
+<script data-goatcounter="https://vizconti.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
